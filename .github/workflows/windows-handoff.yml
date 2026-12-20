@@ -20,7 +20,7 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: showcase/tauri/sidecar/package-lock.json
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
       - uses: dtolnay/rust-toolchain@stable
@@ -56,7 +56,7 @@ jobs:
           if ($LASTEXITCODE) { throw 'Windows handoff packaging failed' }
           ./test-windows-install.ps1 -Installer $setup.FullName
       - name: Save the Windows handoff
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: PAI-Windows-x64
           path: ${{ runner.temp }}/PAI-Windows.zip
