@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../pai/theme.css">
+<title>Winter Bot · Personal AI on AWS</title>
+<link rel="stylesheet" href="../onboarding/onboarding.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="frame shut" id="frame">
+<div class="split"><nav class="side" aria-label="Main navigation">
+  <div class="brand"><img src="icons/aperture.svg" alt=""><strong>Winter Bot</strong></div>
+  <button class="search-command" id="commands"><img src="icons/search.svg" alt="">Find a command <kbd>⌘ K</kbd></button>
+  <ul class="nav"><li><button type="button" class="navi" id="nav-home" data-page="home" aria-controls="pane-home" aria-current="page" aria-label="Home"><img src="icons/house.svg" alt=""><span>Home</span></button></li><li><button type="button" class="navi" id="nav-chat" data-page="chat" aria-controls="pane-chat" aria-label="Chat"><img src="icons/message-square.svg" alt=""><span>Chat</span></button></li><li><button type="button" class="navi" id="nav-abilities" data-page="abilities" aria-controls="pane-abilities" aria-label="Workspace"><img src="icons/layers.svg" alt=""><span>Workspace</span></button></li><li><button type="button" class="navi" id="nav-memory" data-page="memory" aria-controls="pane-memory" aria-label="Memory"><img src="icons/orbit.svg" alt=""><span>Memory</span></button></li><li><button type="button" class="navi" id="nav-general" data-page="general" aria-controls="pane-general" aria-label="Settings"><img src="icons/settings-2.svg" alt=""><span>Settings</span></button></li></ul>
+  <div class="side-bottom"><span class="led" id="led"></span><p id="now" role="status"></p><span id="ver"></span></div>
+</nav><div class="workspace-main"><header class="head"><span id="crumb">Home</span><div class="head-actions">
+<button class="link mini" type="button" id="head-update" hidden></button>
+<button class="px btn ghost" type="button" id="head-showcase-stop" hidden>Stop demo</button>
+<button class="link arm" id="head-quit" aria-pressed="false" aria-label="Quit Winter Bot"><span class="no">Quit</span><span class="yes">Confirm</span></button>
+<button class="link ibtn" type="button" id="head-close" aria-label="Hide workspace" data-tip="Hide workspace (Esc)"></button>
+</div></header>
+  <aside id="tour-strip" class="tour-strip" aria-label="Workspace tour" hidden></aside>
+  <main class="body">
+    <section class="pane" id="pane-chat" aria-labelledby="nav-chat" hidden></section>
+    <section class="pane" id="pane-home" aria-labelledby="nav-home"></section>
+    <section class="pane" id="pane-memory" aria-labelledby="nav-memory" hidden></section>
+    <section class="pane" id="pane-abilities" aria-labelledby="nav-abilities" hidden></section>
+    <section class="pane" id="pane-studio" aria-labelledby="nav-abilities" hidden></section>
+    <section class="pane" id="pane-projects" aria-labelledby="nav-abilities" hidden></section>
+    <section class="pane" id="pane-apps" aria-labelledby="nav-abilities" hidden></section>
+    <section class="pane" id="pane-model" aria-labelledby="nav-general" hidden></section>
+    <section class="pane" id="pane-appearance" aria-labelledby="nav-general" hidden></section>
+    <section class="pane" id="pane-speaking" aria-labelledby="nav-general" hidden></section>
+    <section class="pane" id="pane-listening" aria-labelledby="nav-general" hidden></section>
+    <section class="pane" id="pane-shortcuts" aria-labelledby="nav-general" hidden></section>
+    <section class="pane" id="pane-general" aria-labelledby="nav-general" hidden></section>
+    <section class="pane" id="pane-about" aria-labelledby="nav-general" hidden></section>
+    <section class="pane" id="pane-whatsnew" aria-labelledby="nav-general" hidden></section>
+  </main></div>
+</div>
+<dialog id="palette" aria-label="Find a command"><div class="palette-search"><img src="icons/search.svg" alt=""><input id="cmd-query" type="search" placeholder="Find a command…" aria-label="Find a command"></div><div id="cmd-results"></div></dialog>
+<dialog id="connection-form" aria-labelledby="connection-title">
+  <form id="connection-fields" class="connection-form">
+    <h2 id="connection-title">Connect an app</h2>
+    <p>Connect a service through its MCP server. You can sign in from Connections after adding it.</p>
+    <label>Service <span class="field select"><select id="connection-service"><option value="linear">Linear</option><option value="notion">Notion</option><option value="custom">Custom server</option></select></span></label>
+    <label>Connection name <span class="field"><input id="connection-name" required pattern="[a-zA-Z0-9][a-zA-Z0-9_\-]{0,31}" maxlength="32" autocomplete="off"></span></label>
+    <label>MCP server URL <span class="field"><input id="connection-url" type="url" required maxlength="500" autocomplete="off"></span></label>
+    <label>Access token (optional) <span class="field"><input id="connection-key" type="password" maxlength="2000" autocomplete="off"></span></label>
+    <p id="connection-status" role="status"></p>
+    <div class="links connection-actions">
+      <button type="button" class="px btn ghost" id="connection-cancel">Cancel</button>
+      <button type="submit" class="px btn primary" id="connection-submit">Connect</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="showcase" class="showcase-sheet" aria-labelledby="showcase-title">
+  <header class="showcase-head">
+    <div><h2 id="showcase-title">Winter Bot Showcase</h2>
+      <p>Run Indian winter &amp; AWS visual examples live on your desktop. Works offline with zero model setup.</p></div>
+    <button type="button" class="link" id="showcase-close">Close</button>
+  </header>
+  <div class="showcase-actions" id="showcase-actions"></div>
+  <div class="showcase-grid" id="showcase-examples"></div>
+  <section class="showcase-future" aria-labelledby="showcase-future-title">
+    <h3 id="showcase-future-title">Future concepts</h3>
+    <p>Interactive examples built with sample screens. These features are proposals.</p>
+    <div id="showcase-concepts"></div>
+  </section>
+</dialog>
+<dialog id="screen-concept" class="editor" aria-labelledby="concept-title">
+  <h2 id="concept-title"></h2>
+  <p class="concept-caption">Simulation on a sample screen</p>
+  <div id="concept-scene"></div>
+  <div class="links connection-actions">
+    <button type="button" class="px btn ghost" id="concept-back">Back to Showcase</button>
+  </div>
+</dialog>
+<p class="note" id="note" role="status" aria-live="polite" hidden></p>
+<!-- Tooltip: what a choice is for and what it costs. The same text is each option's description for screen readers. -->
+<div class="px tip" id="tip" aria-hidden="true" hidden></div>
+
+</div>
+<script src="../pai/core.js"></script>
+<script src="../pai/jarvis.js"></script>
+<script src="../pai/people.js"></script>
+<script src="../pai/instrument.js"></script>
+<script src="../pai/10-dither.js"></script>
+<script src="../pai/markdown.js"></script>
+<script src="highlight.min.js"></script>
+<script src="../pai/response-view.js"></script>
+<script src="d3-hierarchy.min.js"></script>
+<script src="system-map.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

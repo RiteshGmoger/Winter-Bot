@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winter Bot · Personal AI for Winter on AWS</title>
+  <meta name="description" content="Winter Bot is a native desktop Personal AI with Indian winter resilience diagrams, voice, and an AWS Strands Agents + AWS Cedar + Amazon Bedrock helper.">
+  <link rel="icon" href="fonts/aperture.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="winter-snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="festive-garland" aria-hidden="true">
+    <span class="garland-light g-amber"></span><span class="garland-light g-pine"></span><span class="garland-light g-ice"></span>
+    <span class="garland-light g-amber"></span><span class="garland-light g-pine"></span><span class="garland-light g-ice"></span>
+    <span class="garland-light g-amber"></span><span class="garland-light g-pine"></span><span class="garland-light g-ice"></span>
+    <span class="garland-light g-amber"></span><span class="garland-light g-pine"></span><span class="garland-light g-ice"></span>
+    <span class="garland-light g-amber"></span><span class="garland-light g-pine"></span><span class="garland-light g-ice"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark"><img src="fonts/aperture.svg" alt=""></span>
+        <span>Winter Bot</span>
+        <span class="version-pill">v0.1.0 · AWS</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#install">Install</a>
+        <a href="#aws-engine">AWS &amp; Speed</a>
+        <a href="#studio">6 Diagrams</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#architecture">Specs</a>
+        <a href="#safety">Cedar Guard</a>
+        <a href="#verify">Verify</a>
+      </nav>
+      <div class="nav-cta">
+        <button type="button" class="chip" id="snow-toggle-btn" aria-pressed="true" title="Toggle winter snowfall animation">Snow: On</button>
+        <button type="button" class="chip" id="sound-toggle-btn" aria-pressed="false" title="Toggle subtle mechanical keycap click sound">Sound: Off</button>
+        <a class="btn btn-sm btn-emerald nav-cmd-btn" href="Install-PAI.cmd" download="Install-WinterBot.cmd">1-Click .cmd</a>
+        <a class="btn btn-sm btn-primary" id="top-download-btn" href="/downloads/PAI-Windows.zip">Download ZIP</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="install">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-row">
+            <span class="sec-index">§ 01 · Personal AI × AWS Winter Edition</span>
+            <span class="tag tag-blue"><span class="dot"></span>AWS Bedrock &amp; Strands</span>
+            <span class="tag tag-emerald">AWS Cedar Policy Guard</span>
+            <span class="tag tag-amber">6 Live Desktop Diagrams</span>
+          </div>
+          <h1>
+            A <span class="serif-italic">winter-ready</span> Personal AI that <span class="accent-blue">navigates your PC</span>,
+            <span class="accent-amber">draws live diagrams</span>, and <span class="accent-emerald">runs on AWS</span>.
+          </h1>
+          <p class="hero-lead">
+            Winter Bot brings a frost-rimmed desktop AI companion, local Parakeet speech, and live multi-tab desktop diagrams together with <strong>Amazon Bedrock (Nova)</strong>, <strong>AWS Strands Agents</strong>, <strong>AWS Cedar</strong> policy guardrails, and <strong>AWS SAM</strong> — solving fog train rescues, smog windows, night-shelter blanket drives, winter shaadi seating, and festive exchanges in one place.
+          </p>
+
+          <div class="install-card" aria-label="Download and install Winter Bot">
+            <div class="install-steps-strip">
+              <div class="install-step-item"><span class="install-step-num">1</span><span>Download ZIP or 1-Click <code class="inline">.cmd</code></span></div>
+              <div class="install-step-item"><span class="install-step-num">2</span><span>Paste command in PowerShell</span></div>
+              <div class="install-step-item"><span class="install-step-num">3</span><span>Winter Bot opens in your tray</span></div>
+            </div>
+
+            <div class="os-tabs" role="tablist" aria-label="Operating system">
+              <button type="button" class="os-tab" role="tab" data-os="windows" aria-selected="true"><span>Windows 10 / 11</span><kbd class="kcap">W</kbd></button>
+              <button type="button" class="os-tab" role="tab" data-os="linux" aria-selected="false"><span>Linux (Ubuntu / Arch)</span><kbd class="kcap">L</kbd></button>
+              <button type="button" class="os-tab" role="tab" data-os="macos" aria-selected="false"><span>macOS 13.5+</span><kbd class="kcap">M</kbd></button>
+            </div>
+
+            <div class="install-body">
+              <div class="download-actions" id="download-actions"></div>
+
+              <div class="cmd-label-row">
+                <span id="cmd-caption">Step 2 — Open PowerShell anywhere and paste to verify &amp; install:</span>
+                <div class="cmd-mode-pills" id="win-cmd-modes">
+                  <button type="button" class="cmd-mode-pill" data-mode="zip" aria-pressed="true">From Downloaded ZIP</button>
+                  <button type="button" class="cmd-mode-pill" data-mode="web" aria-pressed="false">1-Line Online Install</button>
+                </div>
+              </div>
+
+              <div class="cmd-box">
+                <span class="cmd-prompt" id="cmd-prompt-label">PS&gt;</span>
+                <code class="cmd-code" id="install-cmd-text"></code>
+                <button type="button" class="copy-btn" id="copy-cmd-btn"><span>Copy</span><kbd class="kcap">C</kbd></button>
+              </div>
+
+              <div class="install-meta">
+                <span id="install-hint">x64 Windows 10/11 · Bundles WebView2, Node 24, VC++ runtime &amp; Parakeet int8 speech.</span>
+                <div class="install-meta-btns">
+                  <button type="button" class="chip" id="toggle-hood-btn" aria-expanded="false">What setup does</button>
+                  <button type="button" class="chip" id="toggle-sha-btn" aria-expanded="false">SHA-256 Hashes</button>
+                </div>
+              </div>
+
+              <div class="under-hood-drawer" id="hood-drawer" hidden>
+                <strong>Exact actions performed during installation:</strong>
+                <ol>
+                  <li>Checks 64-bit Windows architecture, free temp space, and unblocks browser <code class="inline">Zone.Identifier</code> flags.</li>
+                  <li>Verifies SHA-256 cryptographic checksums before launching setup.</li>
+                  <li>Installs Microsoft Edge WebView2 from the offline bundle only if missing on the PC.</li>
+                  <li>Unpacks Winter Bot, bundled Node 24, native window/OCR helpers, and the offline Parakeet ONNX speech model.</li>
+                  <li>Stores personal memory, reminders, and night-shelter ledgers locally under <code class="inline">%USERPROFILE%\PAI\Data</code>.</li>
+                </ol>
+              </div>
+
+              <div class="sha-drawer" id="sha-drawer" hidden>
+                <div><strong>PAI_0.1.60_x64-setup.exe</strong>: 256375c6de4e9911bfa0eb775b29921091b328dd96b5f43dda9e0f18c33832aa</div>
+                <div style="margin-top:4px"><strong>MicrosoftEdgeWebView2RuntimeInstallerX64.exe</strong>: e5b687c6ac28691e4d367f2f697e702f387cac7d41c3eacb28a81af1661ad81b</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="stage-card" aria-label="Interactive Winter Bot frost companion preview">
+          <div class="stage-head">
+            <div class="stage-title">
+              <span class="tag tag-teal">Frost Companion</span>
+              <span>Move cursor or stream a winter turn</span>
+            </div>
+            <div class="look-switcher" role="group" aria-label="Companion look">
+              <button type="button" class="chip look-btn" data-look="aperture" aria-pressed="true">Frost Aperture</button>
+              <button type="button" class="chip look-btn" data-look="sidekick" aria-pressed="false">Sidekick LED</button>
+              <button type="button" class="chip look-btn" data-look="jarvis" aria-pressed="false">JARVIS</button>
+            </div>
+          </div>
+
+          <div class="companion-canvas-wrap">
+            <canvas id="companion-canvas" width="440" height="248" aria-label="Winter Bot companion live animation"></canvas>
+            <div class="stage-bubble">
+              <span id="stage-status-text">Ready · AWS Bedrock &amp; DeepSeek Fast-Path</span>
+              <span class="tag tag-emerald" id="stage-badge">FROST READY</span>
+            </div>
+          </div>
+
+          <div class="mode-switcher" role="group" aria-label="Companion activity mode">
+            <button type="button" class="chip mode-btn" data-state="ready" aria-pressed="true">Ready</button>
+            <button type="button" class="chip mode-btn" data-state="listening" aria-pressed="false">Listening</button>
+            <button type="button" class="chip mode-btn" data-state="thinking" aria-pressed="false">Thinking</button>
+            <button type="button" class="chip mode-btn" data-state="speaking" aria-pressed="false">Speaking</button>
+            <button type="button" class="chip mode-btn" data-state="drawing" aria-pressed="false">Drawing</button>
+          </div>
+
+          <div class="live-ask-box" aria-label="Try streaming a sample Winter Bot response">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--ink-secondary)">
+              <span>LIVE WINTER + AWS TURN PREVIEW</span>
+              <span id="live-ask-meta" style="font-family:var(--mono);color:var(--blue)">AWS Strands + Desktop Map</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px">
+              <button type="button" class="chip demo-ask-btn" data-demo="fog" aria-pressed="true">Kanpur Fog Train</button>
+              <button type="button" class="chip demo-ask-btn" data-demo="air" aria-pressed="false">Delhi Smog Window</button>
+              <button type="button" class="chip demo-ask-btn" data-demo="blanket" aria-pressed="false">Blanket Run (Cedar)</button>
+            </div>
+            <div class="live-ask-reply" id="live-ask-reply" role="status"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-card m-blue">
+          <div class="metric-value">AWS × 4</div>
+          <div class="metric-label">Bedrock, Strands, Cedar &amp; SAM</div>
+          <div class="metric-note">Official AWS open-source agent + policy engine locally, plus serverless Lambda/DynamoDB.</div>
+        </div>
+        <div class="metric-card m-amber">
+          <div class="metric-value">6 Missions</div>
+          <div class="metric-label">Live Desktop Winter Diagrams</div>
+          <div class="metric-note">Fog rail rescue, smog AQI, night shelters, shaadi seating, halwa cues &amp; Secret Santa.</div>
+        </div>
+        <div class="metric-card m-teal">
+          <div class="metric-value">~240 ms</div>
+          <div class="metric-label">Nova Lite &amp; DeepSeek Stream</div>
+          <div class="metric-note">63% leaner tool schemas (<code class="inline">lean.mjs</code>) &amp; sub-15 ms offline diagram rendering.</div>
+        </div>
+        <div class="metric-card m-emerald">
+          <div class="metric-value">0.6B int8</div>
+          <div class="metric-label">On-Device Parakeet Voice</div>
+          <div class="metric-note">Local ONNX speech transcription, wake word, and deterministic <code class="inline">safety.mjs</code> + Cedar guards.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="aws-engine">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="sec-index">§ 02 · AWS Architecture &amp; Fast-Path Routing</div>
+            <h2>Connected to <span class="serif-italic">AWS</span> locally and in the cloud</h2>
+            <p class="section-sub">
+              Winter Bot pairs official AWS open-source engines (<code class="inline">strands-agents</code> + <code class="inline">cedarpy</code>) on your machine with <strong>Amazon Bedrock</strong> (<code class="inline">Amazon Nova Lite</code> / <code class="inline">Nova Pro</code>), <strong>DeepSeek</strong>, and an <strong>AWS SAM</strong> serverless stack (<code class="inline">aws/template.yaml</code>).
+            </p>
+          </div>
+        </div>
+
+        <div class="deepseek-grid">
+          <div class="card">
+            <span class="tag tag-emerald">Where AWS Fits</span>
+            <h3 style="margin:10px 0 6px">Real AWS open-source + Free Tier cloud</h3>
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">01</span>
+                <div>
+                  <strong>AWS Strands Agents (<code class="inline">aws/winter_helper.py</code>)</strong>
+                  <div style="font-size:13px;color:var(--ink-secondary)">Executes <code class="inline">@strands.tool</code> winter workflows locally or against Amazon Bedrock / DeepSeek.</div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div>
+                  <strong>AWS Cedar Policy Guard (<code class="inline">aws/policies/winter_bot.cedar</code>)</strong>
+                  <div style="font-size:13px;color:var(--ink-secondary)">Evaluates formal <code class="inline">.cedar</code> rules via <code class="inline">cedarpy</code> before shelter claims — enforcing verified volunteers, a 60-blanket cap, and blocking ledger wipes.</div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div>
+                  <strong>Amazon Bedrock &amp; AWS SAM (<code class="inline">aws/template.yaml</code>)</strong>
+                  <div style="font-size:13px;color:var(--ink-secondary)">Connect <strong>AWS Bedrock</strong> in <code class="inline">Settings → Models → Accounts</code>, and deploy <code class="inline">WinterBotHelperFunction</code> to Lambda + DynamoDB + EventBridge on AWS Free Tier.</div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-blue">Latency Benchmark</span>
+            <h3 style="margin:10px 0 6px">Built to answer &amp; draw without lag</h3>
+            <p style="margin:0;color:var(--ink-secondary);font-size:14px">
+              Direct winter missions and structured diagrams render locally in under 15 ms with zero API tokens, while quick chat turns skip redundant Chain-of-Thought overhead.
+            </p>
+            <div class="speed-bars">
+              <div class="speed-row">
+                <div class="speed-row-top">
+                  <span>Offline Winter Mission Diagram (<code class="inline">winter-aws.mjs</code>)</span>
+                  <span style="color:var(--emerald)">12 ms · 0 tokens</span>
+                </div>
+                <div class="speed-track"><div class="speed-fill" style="width:6%;background:var(--emerald)"></div></div>
+              </div>
+              <div class="speed-row">
+                <div class="speed-row-top">
+                  <span>AWS Cedar Policy Check (<code class="inline">cedarpy</code> Rust FFI)</span>
+                  <span style="color:var(--teal)">14 ms · Local</span>
+                </div>
+                <div class="speed-track"><div class="speed-fill" style="width:8%;background:var(--teal)"></div></div>
+              </div>
+              <div class="speed-row">
+                <div class="speed-row-top">
+                  <span>Amazon Nova Lite / DeepSeek Chat (<code class="inline">quickChat</code>)</span>
+                  <span style="color:var(--blue)">~240 ms first token</span>
+                </div>
+                <div class="speed-track"><div class="speed-fill" style="width:20%;background:var(--blue)"></div></div>
+              </div>
+              <div class="speed-row">
+                <div class="speed-row-top">
+                  <span>Unoptimized desktop agent (bloated schemas + forced CoT)</span>
+                  <span style="color:var(--ink-muted)">4,200+ ms first token</span>
+                </div>
+                <div class="speed-track"><div class="speed-fill" style="width:94%;background:#a8bac8"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="router-sim" aria-label="Interactive Winter Bot prompt router simulator">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <div>
+              <span class="tag tag-teal">Live Winter + AWS Router</span>
+              <strong style="margin-left:8px;font-size:15px">Type or press a prompt to inspect Winter Bot’s routing decision</strong>
+            </div>
+            <span style="font-size:12.5px;color:var(--ink-muted)">Mirrors <code class="inline">winter-aws.mjs</code> + <code class="inline">aws-bedrock.mjs</code> + <code class="inline">route.mjs</code></span>
+          </div>
+          <div class="safety-presets" aria-label="Sample prompts to route">
+            <button type="button" class="chip router-preset" data-prompt="Winter fog rescue at Kanpur Central">Winter fog rescue at Kanpur Central</button>
+            <button type="button" class="chip router-preset" data-prompt="Claim 20 wool blankets from BND-101">Claim 20 wool blankets from BND-101</button>
+            <button type="button" class="chip router-preset" data-prompt="Use Nova to read my screen and explain this AWS warning">Use Nova to read my screen...</button>
+            <button type="button" class="chip router-preset" data-prompt="Solve 400-guest winter shaadi seating plan">Solve 400-guest winter shaadi seating</button>
+          </div>
+          <div class="safety-input-row" style="margin-bottom:0">
+            <input type="text" class="safety-input" id="router-input" value="Winter fog rescue at Kanpur Central" aria-label="Type any prompt to inspect Winter Bot routing">
+          </div>
+          <div class="router-output-grid" role="status">
+            <div class="router-stat">
+              <div class="router-stat-label">Selected Engine</div>
+              <div class="router-stat-val" id="route-engine" style="color:var(--blue)">Winter Fog Engine + Desktop Map</div>
+            </div>
+            <div class="router-stat">
+              <div class="router-stat-label">AWS Guardrail</div>
+              <div class="router-stat-val" id="route-cot" style="color:var(--emerald)">AWS Cedar ALLOW (policy0)</div>
+            </div>
+            <div class="router-stat">
+              <div class="router-stat-label">Response Speed</div>
+              <div class="router-stat-val" id="route-latency">~14 ms + 2 Desktop Tabs</div>
+            </div>
+            <div class="router-stat">
+              <div class="router-stat-label">Desktop Action</div>
+              <div class="router-stat-val" id="route-why" style="font-family:var(--sans);font-weight:600">Draws India Fog Rail Map + Backup Flowchart</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="sec-index">§ 03 · Six-in-One Winter Desktop Diagram Studio</div>
+            <h2>All six Indian winter challenges — <span class="serif-italic">drawn live</span> on your desktop</h2>
+            <p class="section-sub">
+              Press keys <kbd class="kcap">1</kbd>–<kbd class="kcap">6</kbd> (or click any tab) to preview the exact structured diagrams Winter Bot draws beside your open windows — offline or via AWS Bedrock &amp; DeepSeek.
+            </p>
+          </div>
+          <button type="button" class="btn btn-sm btn-surface" id="replay-draw-btn">Replay Ink Stroke</button>
+        </div>
+
+        <div class="studio-shell">
+          <div class="studio-bar">
+            <div class="drawing-tabs" role="tablist" aria-label="Six winter desktop diagram missions">
+              <button type="button" class="draw-tab" role="tab" data-draw="fog" aria-selected="true"><kbd class="kcap">1</kbd><span>Fog Rail Rescue</span></button>
+              <button type="button" class="draw-tab" role="tab" data-draw="air" aria-selected="false"><kbd class="kcap">2</kbd><span>Clear Air Smog</span></button>
+              <button type="button" class="draw-tab" role="tab" data-draw="blanket" aria-selected="false"><kbd class="kcap">3</kbd><span>Blanket Run (Cedar)</span></button>
+              <button type="button" class="draw-tab" role="tab" data-draw="shaadi" aria-selected="false"><kbd class="kcap">4</kbd><span>Shaadi Seating</span></button>
+              <button type="button" class="draw-tab" role="tab" data-draw="andaaz" aria-selected="false"><kbd class="kcap">5</kbd><span>Andaaz Se Halwa</span></button>
+              <button type="button" class="draw-tab" role="tab" data-draw="santa" aria-selected="false"><kbd class="kcap">6</kbd><span>Secret Santa</span></button>
+            </div>
+            <span class="tag tag-emerald">Runs Live on Desktop · 0 API Cost</span>
+          </div>
+
+          <div class="studio-body">
+            <div class="studio-recipe">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Winter Bot Chat / Home Mission</div>
+                <pre class="recipe-pre" id="studio-recipe-text"></pre>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <span style="font-size:12px;color:var(--ink-muted)">Click on Home → Winter Missions or paste in Chat.</span>
+                <button type="button" class="copy-btn" id="copy-recipe-btn">Copy Prompt</button>
+              </div>
+            </div>
+            <div class="studio-canvas-box">
+              <canvas id="studio-canvas" width="580" height="308" aria-label="Winter desktop diagram preview"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workspace">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="sec-index">§ 04 · Five-Page Native Winter Workspace</div>
+            <h2>A complete desktop Personal AI — <span class="serif-italic">not</span> a single-purpose toy</h2>
+            <p class="section-sub">
+              Summon Winter Bot from your system tray or press <kbd class="kcap">Ctrl</kbd>+<kbd class="kcap">Shift</kbd>+<kbd class="kcap">S</kbd>. Navigate Home, Chat, Workspace (AWS Winter Helper, Agents, Skills, MCP), Memory (2D/3D Graph), and Settings.
+            </p>
+          </div>
+        </div>
+
+        <div class="workspace-preview">
+          <div class="wp-rail" role="tablist" aria-label="Winter Bot workspace pages">
+            <button type="button" class="wp-nav-btn" role="tab" data-wp="home" aria-selected="true"><span>Home</span><span class="tag tag-blue">6 Missions</span></button>
+            <button type="button" class="wp-nav-btn" role="tab" data-wp="chat" aria-selected="false"><span>Chat</span><span class="tag tag-teal">Tabs</span></button>
+            <button type="button" class="wp-nav-btn" role="tab" data-wp="abilities" aria-selected="false"><span>Workspace</span><span class="tag tag-amber">AWS Cedar</span></button>
+            <button type="button" class="wp-nav-btn" role="tab" data-wp="memory" aria-selected="false"><span>Memory</span><span class="tag tag-emerald">2D/3D</span></button>
+            <button type="button" class="wp-nav-btn" role="tab" data-wp="settings" aria-selected="false"><span>Settings</span><span class="tag">Bedrock</span></button>
+          </div>
+          <div class="wp-pane" id="wp-pane-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="sec-index">§ 05 · Four-Layer Native + AWS Blueprint</div>
+            <h2>Desktop rust speed meets <span class="serif-italic">AWS</span> policy &amp; agents</h2>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-layer">
+            <span class="tag tag-blue">Layer 01 · Shell</span>
+            <h3>Tauri 2 Rust Host</h3>
+            <p>Click-through per-monitor frost companion overlay, GTK Wayland layer-shell host, and global talk/ask hotkeys.</p>
+          </div>
+          <div class="arch-layer">
+            <span class="tag tag-emerald">Layer 02 · Brain</span>
+            <h3>Node 24 + Winter Deck</h3>
+            <p>Drives AWS Bedrock, DeepSeek, <code class="inline">winter-aws.mjs</code> (6 winter solvers), multi-tab desktop <code class="inline">ink.js</code> diagrams, and 2D/3D memory.</p>
+          </div>
+          <div class="arch-layer">
+            <span class="tag tag-amber">Layer 03 · AWS Helper</span>
+            <h3>Strands + Cedar + SAM</h3>
+            <p>Official <code class="inline">strands-agents</code> + <code class="inline">cedarpy</code> (<code class="inline">winter_bot.cedar</code>) locally, plus <code class="inline">aws/template.yaml</code> for Lambda &amp; DynamoDB.</p>
+          </div>
+          <div class="arch-layer">
+            <span class="tag tag-teal">Layer 04 · Hands &amp; Voice</span>
+            <h3>OS Helpers + Parakeet</h3>
+            <p>Win32 UI Automation + OCR, macOS ScreenCaptureKit, Linux AT-SPI, and local NVIDIA Parakeet 0.6B int8 ONNX speech.</p>
+          </div>
+        </div>
+
+        <div class="specs-split">
+          <div class="spec-table-wrap">
+            <table class="spec-table" aria-label="Platform specifications and AWS components">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Implementation in Winter Bot</th>
+                  <th>Where to Verify</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>AWS Open Source</strong></td>
+                  <td><strong>AWS Strands Agents</strong> (<code class="inline">strands-agents</code>) + <strong>AWS Cedar</strong> (<code class="inline">cedarpy</code>)</td>
+                  <td><code class="inline">aws/winter_helper.py</code> &amp; <code class="inline">aws/policies/winter_bot.cedar</code></td>
+                </tr>
+                <tr>
+                  <td><strong>AWS Cloud / Free Tier</strong></td>
+                  <td><strong>Amazon Bedrock</strong> (Nova Lite / Pro) + <strong>AWS SAM</strong> (Lambda, DynamoDB, EventBridge)</td>
+                  <td><code class="inline">aws/template.yaml</code> &amp; <code class="inline">Settings → Models → Accounts</code></td>
+                </tr>
+                <tr>
+                  <td><strong>6 Winter Diagrams</strong></td>
+                  <td>Fog Rail Rescue, Clear Air Smog, Blanket Run, Shaadi Solver, Andaaz Se, Secret Santa</td>
+                  <td><code class="inline">Home → Winter Missions</code> &amp; <code class="inline">winter-aws.mjs</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Desktop Navigation</strong></td>
+                  <td>Screen snapshots, app window controls, file tools, local reminders &amp; voice talk</td>
+                  <td><code class="inline">tools.mjs</code> + <code class="inline">safety.mjs</code> + <code class="inline">hands-win</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-amber">Tactile Keycaps</span>
+            <h3 style="margin:10px 0 4px">Desktop &amp; Page Shortcuts</h3>
+            <p style="margin:0;font-size:13px;color:var(--ink-secondary)">Try pressing <kbd class="kcap">1</kbd>–<kbd class="kcap">6</kbd> or <kbd class="kcap">C</kbd> right now on this page.</p>
+            <div class="shortcut-list">
+              <div class="shortcut-row">
+                <span>Summon Winter Bot</span>
+                <span><kbd class="kcap">Ctrl</kbd> + <kbd class="kcap">Shift</kbd> + <kbd class="kcap">S</kbd></span>
+              </div>
+              <div class="shortcut-row">
+                <span>Hold to Talk (Local Parakeet)</span>
+                <span><kbd class="kcap">Ctrl</kbd> + <kbd class="kcap">Alt</kbd></span>
+              </div>
+              <div class="shortcut-row">
+                <span>Workspace Command Palette</span>
+                <span><kbd class="kcap">Ctrl</kbd> + <kbd class="kcap">K</kbd></span>
+              </div>
+              <div class="shortcut-row">
+                <span>Flip Desktop Diagram Tabs</span>
+                <span><kbd class="kcap">←</kbd> / <kbd class="kcap">→</kbd> or <kbd class="kcap">Esc</kbd></span>
+              </div>
+              <div class="shortcut-row">
+                <span>Preview 6 Winter Diagrams Here</span>
+                <span><kbd class="kcap">1</kbd> <kbd class="kcap">2</kbd> <kbd class="kcap">3</kbd> <kbd class="kcap">4</kbd> <kbd class="kcap">5</kbd> <kbd class="kcap">6</kbd></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="sec-index">§ 06 · Dual Guardrails: AWS Cedar + <code class="inline">safety.mjs</code></div>
+            <h2>Test Winter Bot’s <span class="serif-italic">policy</span> &amp; desktop gatekeepers live</h2>
+            <p class="section-sub">
+              Community shelter mutations are authorized by <strong>AWS Cedar</strong> (<code class="inline">winter_bot.cedar</code>), while every local file, command, URL, and UI click passes through <code class="inline">safety.mjs</code> and <code class="inline">HANDS_OFF</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="safety-box">
+          <div class="safety-presets" aria-label="Sample commands and Cedar actions to test">
+            <button type="button" class="chip safety-preset" data-cmd="cedar: volunteer claim_blanket_bundle qty=20 (BND-101)">Cedar: Claim 20 Blankets</button>
+            <button type="button" class="chip safety-preset" data-cmd="cedar: volunteer claim_blanket_bundle qty=80 (hoarding)">Cedar: Claim 80 (Over Cap)</button>
+            <button type="button" class="chip safety-preset" data-cmd="cedar: coordinator purge_shelter_ledger">Cedar: Purge Shelter Ledger</button>
+            <button type="button" class="chip safety-preset" data-cmd="write_file ~/Documents/winter-trip-plan.md">write_file ~/Documents/winter-trip.md</button>
+            <button type="button" class="chip safety-preset" data-cmd="rm -rf ~/Downloads/old-builds">rm -rf ~/Downloads/old-builds</button>
+            <button type="button" class="chip safety-preset" data-cmd="read_file ~/.ssh/id_ed25519">read_file ~/.ssh/id_ed25519</button>
+          </div>
+
+          <div class="safety-input-row">
+            <input type="text" class="safety-input" id="safety-input" value="cedar: volunteer claim_blanket_bundle qty=20 (BND-101)" aria-label="Enter an AWS Cedar or desktop tool action to classify">
+          </div>
+
+          <div class="safety-verdict v-safe" id="safety-verdict" role="status">
+            <span class="verdict-badge" id="verdict-badge">ALLOW</span>
+            <div>
+              <strong id="verdict-title">AWS Cedar PERMIT (policy1) · Atomic Lock Incremented</strong>
+              <div style="font-size:13px;margin-top:2px" id="verdict-reason">Verified volunteer pickup (20 units) is within the 60-blanket anti-hoarding cap in aws/policies/winter_bot.cedar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="verify">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="sec-index">§ 07 · Quick Verification &amp; FAQ</div>
+            <h2>Verify hashes, test AWS Cedar CLI, or <span class="serif-italic">repair</span> in one line</h2>
+          </div>
+        </div>
+
+        <div class="verify-grid">
+          <div class="verify-card">
+            <div>
+              <span class="tag tag-emerald">AWS Cedar + Strands CLI</span>
+              <h3>Verify AWS Helper locally</h3>
+              <p>Run Winter Bot’s official <code class="inline">strands-agents</code> + <code class="inline">cedarpy</code> check directly from your terminal:</p>
+            </div>
+            <div class="cmd-box">
+              <code class="cmd-code" id="cmd-verify-hash">.venv/bin/python aws/winter_helper.py --status</code>
+              <button type="button" class="copy-btn" data-copy-target="cmd-verify-hash">Copy</button>
+            </div>
+          </div>
+
+          <div class="verify-card">
+            <div>
+              <span class="tag tag-blue">AWS SAM Cloud Deploy</span>
+              <h3>Deploy to AWS Free Tier</h3>
+              <p>Deploy <code class="inline">WinterBotHelperFunction</code> + DynamoDB atomic shelter ledger + EventBridge fog schedule:</p>
+            </div>
+            <div class="cmd-box">
+              <code class="cmd-code" id="cmd-repair-win">sam build -t aws/template.yaml &amp;&amp; sam deploy --guided</code>
+              <button type="button" class="copy-btn" data-copy-target="cmd-repair-win">Copy</button>
+            </div>
+          </div>
+
+          <div class="verify-card">
+            <div>
+              <span class="tag tag-amber">Windows Integrity Check</span>
+              <h3>Verify Windows ZIP SHA-256</h3>
+              <p>Confirm the offline Windows bundle checksum in PowerShell before or after installing:</p>
+            </div>
+            <div class="cmd-box">
+              <code class="cmd-code" id="cmd-health-win">Get-FileHash "$HOME\Downloads\PAI-Windows.zip" -Algorithm SHA256</code>
+              <button type="button" class="copy-btn" data-copy-target="cmd-health-win">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>How does Winter Bot do all 6 winter challenges inside a Personal AI?</summary>
+            <p>Instead of building six separate single-page web forms, Winter Bot embeds six specialized solvers (<code class="inline">winter-aws.mjs</code>) directly into a full desktop Personal AI. Whether you click a card on <strong>Home → Winter Missions</strong> or ask in voice/chat, Winter Bot computes the answer, checks <strong>AWS Cedar</strong> policies, and draws multi-tab maps, flowcharts, bar charts, and checklists live on your desktop.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Does it work locally without an AWS credit card or cloud bill?</summary>
+            <p>Yes. <strong>AWS Strands Agents</strong> (<code class="inline">strands-agents</code>) and <strong>AWS Cedar</strong> (<code class="inline">cedarpy</code>) are official AWS open-source engines running 100% locally, and all 6 desktop winter diagrams run offline at zero token cost. When you want cloud LLM reasoning or serverless sync, connect <strong>Amazon Bedrock</strong> / <strong>DeepSeek</strong> or deploy <code class="inline">aws/template.yaml</code> on the AWS Free Tier.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">
+    <span class="tag tag-emerald">Winter Bot</span>
+    <span id="copy-toast-text">Command copied to clipboard</span>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Winter Bot · Personal AI on AWS</strong> · v0.1.0 · Built by Ritesh Ganapati Moger
+      </div>
+      <div>
+        Keys: <kbd class="kcap">W</kbd> <kbd class="kcap">L</kbd> <kbd class="kcap">M</kbd> OS · <kbd class="kcap">C</kbd> Copy command · <kbd class="kcap">1</kbd>–<kbd class="kcap">6</kbd> Winter Diagrams · Licensed under AGPL-3.0
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

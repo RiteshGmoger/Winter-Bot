@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Winter Bot — Personal AI with Winter Resilience & AWS Helper
+  Serverless AWS SAM stack (Lambda + DynamoDB + API Gateway + EventBridge)
+  backing Winter Bot's desktop companion, AWS Strands tools, and AWS Cedar policies.
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+    Runtime: python3.12
+    Architectures: [x86_64]
+    Environment:
+      Variables:
+        WINTER_BOT_DDB_TABLE: !Ref WinterShelterLedgerTable
+
+Resources:
+  WinterShelterLedgerTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: winter-bot-shelter-ledger
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: bundle_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: bundle_id
+          KeyType: HASH
+
+  WinterBotHelperFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: lambda_handler.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref WinterShelterLedgerTable
+      Events:
+        WinterApi:
+          Type: HttpApi
+          Properties:
+            Path: /winter/{proxy+}
+            Method: ANY
+        FogAndSmogWatch:
+          Type: Schedule
+          Properties:
+            Schedule: rate(15 minutes)
+            Description: EventBridge winter fog & smog telemetry check
+
+Outputs:
+  WinterBotApiEndpoint:
+    Description: API Gateway URL for Winter Bot cloud sync
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/"
+  ShelterLedgerTable:
+    Description: DynamoDB table enforcing atomic winter blanket bundle locks
+    Value: !Ref WinterShelterLedgerTable

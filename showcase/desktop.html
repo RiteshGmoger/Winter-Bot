@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="pai/theme.css">
+<title>Winter Bot on the desktop</title>
+<style>
+  /* Bubble and research-card text (the setup guide's body font). */
+  @font-face { font-family: "Martian Mono"; src: url("onboarding/fonts/martian-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+  /* Arabic (Readex Pro): the letters of an Arabic reply, which Martian Mono has none of. */
+  @font-face {
+    font-family: "PAI Arabic";
+    src: url("onboarding/fonts/readex-pro-arabic.woff2") format("woff2");
+    font-weight: 160 700;
+    font-display: swap;
+    /* Arabic letters only: the Latin side of every stack stays Martian Mono, spaces and all. */
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2010-2011, U+204F;
+  }
+  @font-face {
+    font-family: "PAI Arabic RTL";
+    src: url("onboarding/fonts/readex-pro-arabic.woff2") format("woff2");
+    font-weight: 160 700;
+    font-display: swap;
+    /* The same file, also taking the space and common punctuation: first in the stack of right-to-left text only, so Arabic
+       words and their ! . , ? sit a normal distance apart instead of a full monospace cell. */
+    unicode-range: U+0020-0021, U+0028-0029, U+002C-002E, U+003A-003B, U+003F, U+00A0, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2010-2011, U+204F;
+  }
+/* Headings on drawn cards and tickets. */
+  @font-face { font-family: "Doto"; src: url("onboarding/fonts/doto.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  /* Sized and moved by core.js to cover just what's drawn. */
+  canvas { position: fixed; left: 0; top: 0; display: block; cursor: grab; touch-action: none; transform-origin: 0 0; will-change: transform;
+    /* Never selectable: a stray triple-click or Select All tints a selected canvas solid grey over its whole box. */
+    -webkit-user-select: none; user-select: none; }
+  canvas:active { cursor: grabbing; }
+  .drawing-tabs { position: fixed; z-index: 6; display: flex; gap: 3px; align-items: center; padding: 3px;
+    box-sizing: border-box; height: 35px; overflow-x: auto; scrollbar-width: none; border: 1px solid #96c5f744;
+    border-radius: 10px; background: #152230f0; box-shadow: 0 4px 16px #07132066, inset 0 1px 0 #ffffff22; color: #eef5fc; color-scheme: dark; }
+  .drawing-tabs[hidden] { display: none; }
+  .drawing-tabs button { flex: 0 0 auto; max-width: 148px; height: 26px; padding: 0 9px; border: 0; border-radius: 6px;
+    background: transparent; color: inherit; font: 600 12px var(--display); white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; cursor: pointer; transition: background .15s var(--ease), color .15s var(--ease), transform .15s var(--ease); }
+  .drawing-tabs button:hover:not(:disabled) { background: #8cc4ff24; }
+  .drawing-tabs button[aria-selected="true"] { background: #e8f3ff; color: #112030; box-shadow: 0 1px 3px #0004; }
+  .drawing-tabs button[aria-selected="true"]:hover { background: #fff; }
+  .drawing-tabs button:active:not(:disabled) { transform: scale(.96); }
+  .drawing-tabs button:disabled { opacity: .47; cursor: default; }
+  .drawing-tabs button:focus-visible { outline: 2px solid #95beff; outline-offset: -2px; }
+  .drawing-tab-description { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; border: 0; }
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="PAI roaming the desktop"></canvas>
+<script src="pai/core.js"></script>
+<script src="pai/markdown.js"></script>
+<script src="pai/response-view.js"></script>
+<script src="pai/sfx.js"></script>
+<script src="pai/voice-out.js"></script>
+<script src="pai/glass.js"></script>
+<script src="pai/minis.js"></script>
+<script src="pai/agent-home.js"></script>
+<script src="pai/agent.js"></script>
+<script src="pai/agent-tools.js"></script>
+<script src="pai/agent-cards.js"></script>
+<script src="pai/agent-panel.js"></script>
+<script src="pai/jarvis.js"></script>
+<script src="pai/people.js"></script>
+<script src="pai/instrument.js"></script>
+<script src="pai/10-dither.js"></script>
+<script src="pai/12-sidekick.js"></script>
+<script>Companion.bootDesktop(document.getElementById("stage")); document.fonts.load('500 13px "Martian Mono"'); document.fonts.load('500 13px "PAI Arabic"', 'م'); document.fonts.load('500 13px "PAI Arabic RTL"', 'م ');</script>
+<script src="pai/ink3d.js"></script>
+<script src="pai/world.js"></script>
+<script src="pai/ink.js"></script>
+<script src="pai/sidebar.js"></script>
+<script src="pai/pen.js"></script>
+<script>document.fonts.load('800 16px "Doto"');</script>
+<script src="pai/ask-bar.js"></script>
+<script src="pai/notch.js"></script>
+<script src="pai/host.js"></script>
+</body>
+</html>

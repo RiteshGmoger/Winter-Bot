@@ -1,0 +1,60 @@
+PAI | START HERE ON WINDOWS
+Personal AI Assistant | Team CEC/CSE/2026-27/P-33
+
+1. INSTALL AND OPEN PAI
+
+   On an x64 Windows 10 or 11 PC, save PAI-Windows.zip in Downloads.
+   Open PowerShell (from Start or Downloads), paste this whole line, and
+   press Enter:
+
+   & { $ProgressPreference = 'SilentlyContinue'; $zip = @('.\PAI-Windows.zip', (Join-Path $HOME 'Downloads\PAI-Windows.zip')) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1; if (-not $zip) { throw 'Save PAI-Windows.zip in Downloads first.' }; $dir = Join-Path ([IO.Path]::GetTempPath()) ('PAI-setup-' + [guid]::NewGuid()); try { Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path -LiteralPath $zip).Path, $dir); $ps1 = Get-ChildItem -LiteralPath $dir -Recurse -Filter 'Install-PAI.ps1' | Select-Object -First 1; Unblock-File -LiteralPath $ps1.FullName -ErrorAction SilentlyContinue; powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ps1.FullName; if ($LASTEXITCODE) { throw 'PAI setup failed.' } } finally { if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue } } }
+
+   It extracts the ZIP, checks WebView2, installs PAI for your Windows
+   account, and opens the app. If WebView2 is missing, setup uses the
+   Microsoft offline installer included in the ZIP. The package includes
+   Node.js, the Visual C++ runtime, and the offline Parakeet speech model.
+   Setup works with the PowerShell that came with Windows.
+   Allow at least 4 GB of free disk space for extraction and installation.
+
+   If you already extracted the ZIP, open the extracted PAI folder and
+   double-click Install PAI.cmd.
+
+   The execution-policy option applies to this PowerShell process only.
+   On later runs, search for PAI in the Start menu. If it is already in
+   the notification area, click its tray icon to open the workspace.
+
+2. TRY PAI
+
+   In first-run setup, choose whether to enable the microphone.
+   Choose Skip for now on Give me a brain, then choose Text only for
+   replies and finish setup. Open Home > Showcase > Workflow diagram.
+   Use Stop demo or Clear demo when done. This example works offline.
+   Open Home > Drawing studio for eight editable offline recipes, or
+   open Memory to create a fact, a commitment, or a recurring reminder.
+
+   For chat, open Settings > Models > Accounts. Click Connect beside
+   AWS Bedrock & Strands or DeepSeek and paste your API key. In Default
+   model, choose Amazon Nova Lite or DeepSeek Chat. Open Chat and try asking
+   "Explain binary search in two short sentences."
+
+   Cloud chat needs internet and a provider account or key. The included
+   model transcribes microphone input locally. Spoken replies use the
+   voice service you configure. Showcase runs offline.
+
+3. IF SETUP STOPS
+
+   Quit PAI from its tray menu and rerun the command above. Setup repairs
+   missing app files and keeps your saved chats, memory and settings.
+   For an explicit repair, extract the ZIP, open PowerShell in its PAI
+   folder, and run:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\Windows\Install-PAI.ps1' -Repair
+
+   This PAI build is unsigned, so Windows may show a publisher warning.
+   Check that this is the package from your team. Compare the installer
+   hashes with Windows\SHA256.txt. In PowerShell from the PAI folder:
+
+   Get-FileHash .\Windows\*.exe -Algorithm SHA256
+
+   Use Windows - First Run Check.md for the classroom demo checklist.
+   PAI-Source.zip contains the source for this build.

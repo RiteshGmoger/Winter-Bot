@@ -1,0 +1,64 @@
+/* Shared surfaces, type and controls for the native webviews. */
+:root {
+  color-scheme: light;
+  --bg: #edf3f8;
+  --panel: #ffffff;
+  --rail: #dfeaf3;
+  --inset: #e3edf5;
+  --ink: #15212d;
+  --ink-2: #3b4d5f;
+  --ink-3: #566b7f;
+  --line: #c8d7e4;
+  --line-hi: #8ea7bd;
+  --accent: var(--ink);
+  --accent-hi: var(--ink-2);
+  --accent-lo: var(--ink-2);
+  --accent-ink: var(--panel);
+  --line-hot: var(--ink);
+  --danger: var(--ink);
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --display: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'PAI Arabic', sans-serif;
+  --mono: var(--display);
+  --code: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #131b24;
+  --panel: #1b2633;
+  --rail: #0f161e;
+  --inset: #233141;
+  --ink: #eff6fc;
+  --ink-2: #c2d3e3;
+  --ink-3: #95abc0;
+  --line: #324457;
+  --line-hi: #5e7893;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #131b24;
+    --panel: #1b2633;
+    --rail: #0f161e;
+    --inset: #233141;
+    --ink: #eff6fc;
+    --ink-2: #c2d3e3;
+    --ink-3: #95abc0;
+    --line: #324457;
+    --line-hi: #5e7893;
+  }
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

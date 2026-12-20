@@ -1,0 +1,19 @@
+{
+  "bundle": {
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": false,
+    "resources": {
+      "handoff/models/": "models/"
+    },
+    "windows": {
+      "nsis": { "compression": "zlib" },
+      "allowDowngrades": false,
+      "webviewInstallMode": { "type": "skip" }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": []
+    }
+  }
+}

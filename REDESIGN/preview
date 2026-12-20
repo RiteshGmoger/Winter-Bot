@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Launch the Linux development workspace with a separate home and settings."""
+import os
+import ast
+import configparser
+import re
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+checkout = Path(__file__).resolve().parents[1]
+binary = checkout / "showcase/tauri/src-tauri/target/debug/pai"
+if not binary.is_file():
+    sys.exit("Build the preview first. Run ./build.sh dev in showcase/tauri.")
+
+user_home = Path.home()
+data_home = Path(os.environ.get("XDG_DATA_HOME", user_home / ".local/share"))
+profile = data_home / "winter-bot-preview"
+profile.mkdir(mode=0o700, parents=True, exist_ok=True)
+child_env = os.environ.copy()
+# Opening a separate desktop app keeps the original XDG configuration.
+child_env["PAI_DESKTOP_HOME"] = str(user_home)
+for name in ("XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME"):
+    if name in child_env:
+        child_env["PAI_DESKTOP_" + name] = child_env[name]
+# Read only this launcher's active GNOME shortcuts before entering the private profile.
+if "--panel" in sys.argv or len(sys.argv) == 1:
+    schema = "org.gnome.settings-daemon.plugins.media-keys"
+    prefix = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/"
+    keys = configparser.ConfigParser(interpolation=None)
+    try:
+        active = subprocess.check_output(["gsettings", "get", schema, "custom-keybindings"], text=True, timeout=1)
+        keys.read_string(subprocess.check_output(["dconf", "dump", prefix], text=True, timeout=1))
+        for entry in ast.literal_eval(active.removeprefix("@as ").strip()):
+            row = keys[entry.removeprefix(prefix).strip("/")]
+            command = shlex.split(ast.literal_eval(row["command"]))
+            binding = ast.literal_eval(row["binding"])
+            if len(command) != 2 or Path(command[0]).resolve() != Path(__file__).resolve() or not binding:
+                continue
+            action = command[1].removeprefix("--")
+            if action not in ("talk", "ask", "panel", "summon", "show", "hide", "list"):
+                continue
+            modifiers = {"Control": "Ctrl", "Primary": "Ctrl", "Alt": "Alt", "Shift": "Shift", "Super": "Super"}
+            parts = [modifiers.get(part, part) for part in re.findall(r"<([^>]+)>", binding)]
+            key = re.sub(r"^(?:<[^>]+>)+", "", binding)
+            child_env["PAI_PREVIEW_BIND_" + action.upper()] = "+".join([*parts, key.upper() if len(key) == 1 else key.title()])
+    except (OSError, subprocess.SubprocessError, ValueError, SyntaxError, KeyError, configparser.Error):
+        pass
+# Retain the desktop session's X11 credentials when moving the child to its own home.
+if not child_env.get("XAUTHORITY") and (user_home / ".Xauthority").is_file():
+    child_env["XAUTHORITY"] = str(user_home / ".Xauthority")
+child_env.update(
+    HOME=str(profile),
+    XDG_DATA_HOME=str(profile / "data"),
+    XDG_CONFIG_HOME=str(profile / "config"),
+    XDG_CACHE_HOME=str(profile / "cache"),
+    XDG_STATE_HOME=str(profile / "state"),
+    PAI_DATA_DIR=str(profile),
+    PAI_WORKSTATION_LAUNCHER=str(Path(__file__).resolve()),
+)
+os.execve(binary, [str(binary), *(sys.argv[1:] or ["--panel"])], child_env)

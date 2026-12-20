@@ -1,0 +1,14 @@
+{
+  "updates": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-19",
+      "items": [
+        { "kind": "new", "title": "Winter Bot on AWS", "text": "Frost companion, snowfall animations, and 6 winter desktop diagram tools." },
+        { "kind": "new", "title": "AWS Bedrock, Strands & Cedar", "text": "Run Amazon Nova or DeepSeek with formal AWS Cedar policy guardrails." },
+        { "kind": "new", "title": "6 Winter Desktop Missions", "text": "Fog rail rescue, Clear Air smog, Blanket Run, Shaadi, Halwa and Santa." },
+        { "kind": "improved", "title": "Local Speech & 2D/3D Memory", "text": "Private Parakeet speech input, reminders, and searchable 2D/3D memory." }
+      ]
+    }
+  ]
+}

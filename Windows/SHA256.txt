@@ -1,0 +1,2 @@
+256375c6de4e9911bfa0eb775b29921091b328dd96b5f43dda9e0f18c33832aa  PAI_0.1.60_x64-setup.exe
+e5b687c6ac28691e4d367f2f697e702f387cac7d41c3eacb28a81af1661ad81b  MicrosoftEdgeWebView2RuntimeInstallerX64.exe
